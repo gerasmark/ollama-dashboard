@@ -1,0 +1,22 @@
+site_name: Ollama Dashboard
+site_description: Documentation for the Ollama monitoring dashboard stack
+site_url: http://localhost:8000
+repo_name: ollama-dashboard
+
+theme:
+  name: readthedocs
+
+nav:
+  - Overview: index.md
+  - Getting Started: getting-started.md
+  - Architecture: architecture.md
+  - Metrics And Dashboards: metrics-and-dashboards.md
+  - Operations: operations.md
+  - Playground: playground.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+

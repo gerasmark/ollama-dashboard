@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ollama Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Local LLM Observability</p>
+          <h1>Ollama Monitor</h1>
+          <p class="hero-copy">
+            Lightweight operator view for Ollama state, with Prometheus metrics and Grafana dashboards
+            behind it.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a id="grafana-link" class="action-card" href="http://localhost:3000" target="_blank" rel="noreferrer">
+            <span class="action-label">Grafana</span>
+            <span class="action-value">Open dashboards</span>
+          </a>
+          <a id="prometheus-link" class="action-card" href="http://localhost:9090" target="_blank" rel="noreferrer">
+            <span class="action-label">Prometheus</span>
+            <span class="action-value">Inspect metrics</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Ollama Status</span>
+          <strong id="status-pill" class="status-pill unknown">Checking</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Running Models</span>
+          <strong id="running-count" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Installed Models</span>
+          <strong id="installed-count" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Last Poll</span>
+          <strong id="last-poll" class="stat-value">Never</strong>
+        </article>
+      </section>
+
+      <section class="meta-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Gateway</h2>
+            <span class="panel-chip">route traffic here</span>
+          </div>
+          <dl class="meta-list">
+            <div>
+              <dt>Inference endpoint</dt>
+              <dd><code id="gateway-endpoint">/api/chat</code></dd>
+            </div>
+            <div>
+              <dt>Upstream Ollama</dt>
+              <dd><code id="ollama-url">loading...</code></dd>
+            </div>
+            <div>
+              <dt>Metrics endpoint</dt>
+              <dd><code>/metrics</code></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Health</h2>
+            <span class="panel-chip">state poller</span>
+          </div>
+          <p id="health-note" class="health-note">
+            Waiting for the first Ollama state refresh.
+          </p>
+        </article>
+      </section>
+
+      <section class="table-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Loaded Models</h2>
+            <span class="panel-chip">from /api/ps</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>VRAM</th>
+                  <th>Size</th>
+                  <th>Expires</th>
+                </tr>
+              </thead>
+              <tbody id="running-models-body">
+                <tr>
+                  <td colspan="4" class="empty-cell">No data yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Installed Models</h2>
+            <span class="panel-chip">from /api/tags</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Size</th>
+                  <th>Family</th>
+                  <th>Quantization</th>
+                </tr>
+              </thead>
+              <tbody id="installed-models-body">
+                <tr>
+                  <td colspan="4" class="empty-cell">No data yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+
